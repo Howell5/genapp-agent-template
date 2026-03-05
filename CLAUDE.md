@@ -410,10 +410,23 @@ When fixing errors, always explain what you're doing to the user:
 
 This keeps the user informed that you're actively working on the problem.
 
-### Quality Gate Before Completion
+### MANDATORY Final Verification (DO NOT SKIP)
 
-Before considering a task done, verify:
-1. No TypeScript compilation errors
-2. All files you created/modified are syntactically valid
-3. API routes return proper JSON responses
-4. Database tables are created before being queried
+Before considering ANY task complete, you MUST:
+
+1. Run `npm run check` and read the output carefully
+2. Fix ALL failures reported by the check script
+3. Re-run `npm run check` until all checks pass (max 3 cycles)
+4. If TypeScript errors remain after 3 cycles, report them to the user
+
+This is NOT optional. Skipping verification = incomplete task.
+
+The check script validates:
+- No `@import url()` in CSS (use `<link>` in index.html for fonts)
+- No extra `.css` files (only `src/index.css`)
+- No inline `style={{}}` (use Tailwind classes)
+- No `lucide-react` imports (use `@phosphor-icons/react`)
+- Core files exist (`src/App.tsx`, `src/main.tsx`, `index.html`)
+- All `.tsx` files have exports
+- `src/App.tsx` is not the unchanged template
+- No `console.log` in frontend code

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "tsx watch server/index.ts",
     "build": "vite build",
-    "preview": "NODE_ENV=production node server/index.js"
+    "preview": "NODE_ENV=production node server/index.js",
+    "check": "node scripts/check.js && npx tsc --noEmit 2>&1 || true"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.0",
